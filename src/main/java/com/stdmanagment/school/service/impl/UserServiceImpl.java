@@ -113,4 +113,20 @@ public class UserServiceImpl implements UserService{
         return new UserDto(user.getId(), user.getEmail(), user.getRole(), true, user.getCreatedAt());
 	}
 
+	 @Override
+	    public List<UserDto> getInactiveUsers(LocalDateTime cutoff) {
+	        return userRepository.findByEnabledTrueAndLastLoginAtBefore(cutoff)
+	                .stream()
+	                .map(this::mapToDto)
+	                .collect(Collectors.toList());
+	    }
+
+	 @Override
+	 public void disableInactiveUsers(LocalDateTime cutoff) {
+	     List<User> inactiveUsers = userRepository.findByEnabledTrueAndLastLoginAtBefore(cutoff);
+	     inactiveUsers.forEach(user -> user.setEnabled(false));
+	     userRepository.saveAll(inactiveUsers);
+	 }
+
+
 }

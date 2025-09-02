@@ -1,5 +1,6 @@
 package com.stdmanagment.school.repository;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,4 +13,5 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
 	 Optional<Enrollment> findByStudentIdAndCourseId(Long studentId, Long courseId);
 	 boolean existsByStudentIdAndCourseId(Long studentId, Long courseId);
 	 List<Enrollment> findByCourseId(Long courseId);
+	 List<Enrollment> findByEnrolledOnBefore(LocalDate date);
 }

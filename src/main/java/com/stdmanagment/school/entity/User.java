@@ -28,6 +28,7 @@ public class User {
 
 	private boolean enabled = true;
 	private LocalDateTime createdAt = LocalDateTime.now();
+	private LocalDateTime lastLoginAt = LocalDateTime.now();
 	
 	public Long getId() {
 		return id;
@@ -65,7 +66,16 @@ public class User {
 	public void setCreatedAt(LocalDateTime createdAt) {
 		this.createdAt = createdAt;
 	}
-	public User(Long id, String email, String passwordHash, Role role, boolean enabled, LocalDateTime createdAt) {
+	
+	public LocalDateTime getLastLoginAt() {
+		return lastLoginAt;
+	}
+	public void setLastLoginAt(LocalDateTime lastLoginAt) {
+		this.lastLoginAt = lastLoginAt;
+	}
+	
+	public User(Long id, String email, String passwordHash, Role role, boolean enabled, LocalDateTime createdAt,
+			LocalDateTime lastLoginAt) {
 		super();
 		this.id = id;
 		this.email = email;
@@ -73,6 +83,7 @@ public class User {
 		this.role = role;
 		this.enabled = enabled;
 		this.createdAt = createdAt;
+		this.lastLoginAt = lastLoginAt;
 	}
 	public User() {
 		super();

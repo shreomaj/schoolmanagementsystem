@@ -1,5 +1,6 @@
 package com.stdmanagment.school.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import com.stdmanagment.school.dto.UserDto;
 import com.stdmanagment.school.dto.UserRegistrationDTO;
@@ -12,5 +13,7 @@ public interface UserService {
     List<UserDto> getAllUsers();
     void disableUser(Long id);
     public UserDto registerUser(UserRegistrationDTO dto);
+    List<UserDto> getInactiveUsers(LocalDateTime cutoff);
+    void disableInactiveUsers(LocalDateTime cutoff);
 
 }
