@@ -47,7 +47,7 @@ public class AuthController {
             throw new RuntimeException("Invalid email or password");
         }
 
-        String token = jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(user.getEmail(), user.getRole().name());
         AuthResponseDto response = new AuthResponseDto(token, user.getEmail(), user.getRole());
         return ResponseEntity.ok(response);
     }

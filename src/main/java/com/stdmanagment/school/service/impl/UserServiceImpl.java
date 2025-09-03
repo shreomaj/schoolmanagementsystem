@@ -37,8 +37,7 @@ public class UserServiceImpl implements UserService{
 	}
 
 	private UserDto mapToDto(User user) {
-        return new UserDto(
-                user.getId(),
+        return new UserDto(user.getId(),
                 user.getEmail(),
                 user.getRole(),
                 user.isEnabled(),
@@ -95,7 +94,8 @@ public class UserServiceImpl implements UserService{
 
 	@Override
 	@CacheEvict(value = {"users", "users_list"}, allEntries = true)
-	public UserDto registerUser(UserRegistrationDTO dto) {
+	public UserDto registerUser(UserRegistrationDTO dto)
+	{
 	    if (userRepository.existsByEmail(dto.getEmail())) {
 	        throw new RuntimeException("Email already exists!");
 	    }
@@ -106,6 +106,7 @@ public class UserServiceImpl implements UserService{
 	    user.setRole(dto.getRole() != null ? dto.getRole() : Role.STUDENT);
 	    user.setEnabled(true);
 	    user.setCreatedAt(LocalDateTime.now());
+	    user.setLastLoginAt(LocalDateTime.now());
 	    userRepository.save(user);
 	    
 	    eventPublisher.publishEvent(new UserRegisteredEvent(user));

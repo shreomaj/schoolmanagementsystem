@@ -12,6 +12,7 @@ public interface UserService {
     UserDto getUserByEmail(String email);
     List<UserDto> getAllUsers();
     void disableUser(Long id);
+    
     public UserDto registerUser(UserRegistrationDTO dto);
     List<UserDto> getInactiveUsers(LocalDateTime cutoff);
     void disableInactiveUsers(LocalDateTime cutoff);

@@ -22,14 +22,15 @@ public class EnrollmentController {
 	private EnrollmentService enrollmentService;
 	
 	@PostMapping("/{studentId}/{courseId}")
-	@PreAuthorize("hasRole('ADMIN') or (hasRole('STUDENT') and @authz.isSelf(#studentId))")
-    public ResponseEntity<EnrollmentDto> enrollStudent(@PathVariable Long studentId,@PathVariable Long courseId) {
-        return ResponseEntity.ok(enrollmentService.enrollStudent(studentId, courseId));
-    }
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('STUDENT') and @authz.isSelfStudent(#studentId))")
+	public ResponseEntity<EnrollmentDto> enrollStudent(@PathVariable Long studentId, @PathVariable Long courseId) {
+	    return ResponseEntity.ok(enrollmentService.enrollStudent(studentId, courseId));
+	}
+
 	@GetMapping("/student/{studentId}")
-	@PreAuthorize("hasRole('ADMIN') or (hasRole('STUDENT') and @authz.isSelf(#studentId))")
+	@PreAuthorize("hasRole('ADMIN') or (hasRole('STUDENT') and @authz.isSelfStudent(#studentId))")
 	public ResponseEntity<List<EnrollmentDto>> getEnrollmentsByStudent(@PathVariable Long studentId) {
-	     return ResponseEntity.ok(enrollmentService.getEnrollmentsByStudent(studentId));
+	    return ResponseEntity.ok(enrollmentService.getEnrollmentsByStudent(studentId));
 	}
 	@GetMapping("/course/{courseId}")
 	@PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")

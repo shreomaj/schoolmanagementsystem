@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 
 @Entity
@@ -22,7 +23,8 @@ public class Student {
 	private String standard;
 	private String section;
 
-	@OneToOne(optional=false)
+	@OneToOne
+	@JoinColumn(name = "user_id", referencedColumnName = "id", unique = true)
 	private User user;
 
 

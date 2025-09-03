@@ -37,7 +37,7 @@ public class CourseController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
+    @PreAuthorize("hasRole('ADMIN') or (hasRole('TEACHER') and @authz.isSelfTeacherForCourse(#id))")
     public ResponseEntity<CourseDto> update(@PathVariable Long id, @RequestBody CourseDto dto) {
         return ResponseEntity.ok(courseService.updateCourse(id, dto));
     }

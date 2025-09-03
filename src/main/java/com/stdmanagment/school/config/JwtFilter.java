@@ -2,6 +2,8 @@ package com.stdmanagment.school.config;
 
 import java.io.IOException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -25,6 +27,7 @@ public class JwtFilter extends  OncePerRequestFilter {
 	@Autowired
 	private UserDetailsService userDetailsService;
 	
+	private static final Logger logger = LoggerFactory.getLogger(JwtFilter.class);
 	
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -36,8 +39,12 @@ public class JwtFilter extends  OncePerRequestFilter {
 		String username=null;
 		if(authHeader!= null && authHeader.startsWith("Bearer "))
 		{
-			token=authHeader.substring(7);
-			username=jwtService.extractUserName(token);	
+			token = authHeader.substring(7).trim();
+			try {
+                username = jwtService.extractUserName(token);
+            } catch (Exception e) {
+                logger.error("Invalid JWT: {}", e.getMessage());
+            }
 		}
 		if(username!=null && SecurityContextHolder.getContext().getAuthentication()== null) {
 			UserDetails userDetails= userDetailsService.loadUserByUsername(username);

@@ -1,6 +1,5 @@
 package com.stdmanagment.school.config;
 
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +12,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
 import org.springframework.security.core.userdetails.UserDetailsService;
 
 @Configuration
@@ -49,31 +47,24 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints
                 .requestMatchers("/api/auth/**").permitAll()
-
-                // User management endpoints
                 .requestMatchers("/api/users/**").hasRole("ADMIN")
 
-                // Student endpoints
                 .requestMatchers("/api/students/**").hasAnyRole("ADMIN", "TEACHER", "STUDENT")
-
-                // Teacher endpoints
                 .requestMatchers("/api/teachers/**").hasAnyRole("ADMIN", "TEACHER")
-
-                // Course endpoints
                 .requestMatchers("/api/courses/**").hasAnyRole("ADMIN", "TEACHER", "STUDENT")
-
-                // Enrollment endpoints
                 .requestMatchers("/api/enrollments/**").hasAnyRole("ADMIN", "TEACHER", "STUDENT")
 
-                // All other endpoints must be authenticated
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
+            //register our custom AuthenticationProvider
+            .authenticationProvider(authenticationProvider())
+
+            //Add JWT filter before Spring’s default UsernamePasswordAuthenticationFilter
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
 }
-
