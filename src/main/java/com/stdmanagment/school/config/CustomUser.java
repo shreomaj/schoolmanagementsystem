@@ -46,7 +46,7 @@ public class CustomUser implements UserDetails {
 
     @Override
     public boolean isAccountNonExpired() {
-        return true; // You can customize this if you store account status
+        return true; 
     }
 
     @Override
